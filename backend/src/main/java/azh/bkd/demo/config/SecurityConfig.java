@@ -81,7 +81,12 @@ public class SecurityConfig {
 
                 .requestMatchers(HttpMethod.DELETE, "/api/bookings/**")
                     .hasRole("ADMIN")
+               //timetable
+                .requestMatchers(HttpMethod.POST, "/api/timetable/import")
+                    .hasRole("ADMIN")
 
+                .requestMatchers(HttpMethod.GET, "/api/timetable/**")
+                    .hasAnyRole("ADMIN", "STUDENT", "TEACHER", "CR_GR")
                 // Legacy admin endpoints require an admin JWT
                 .requestMatchers("/api/admin/**")
                     .hasRole("ADMIN")
