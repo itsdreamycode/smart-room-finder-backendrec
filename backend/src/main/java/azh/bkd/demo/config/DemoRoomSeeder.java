@@ -18,8 +18,8 @@ public class DemoRoomSeeder {
 
             for (int floor = 1; floor <= 3; floor++) {
 
-                int start = (floor == 1) ? 1 : floor * 100 + 1;
-                int end = (floor == 1) ? 12 : floor * 100 + 17;
+                int start = (floor == 1) ? 1 : (floor - 1) * 100 + 101;
+                int end = (floor == 1) ? 12 : (floor - 1) * 100 + 117;
 
                 for (int number = start; number <= end; number++) {
 
