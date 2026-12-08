@@ -46,7 +46,9 @@ public class SecurityConfig {
                     "/api/auth/login",
                     "/api/auth/mobile-login"
                 ).permitAll()
-
+                // Role-based AZHly AI assistant
+                .requestMatchers("/api/ai/**")
+                   .hasAnyRole("ADMIN", "STUDENT", "TEACHER", "CR_GR")
                 // Admin-only analytics
                 .requestMatchers("/api/analytics/**")
                     .hasRole("ADMIN")
